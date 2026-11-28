@@ -759,10 +759,14 @@ p, .faq-answer, .founder-text p {
   font-weight: 600;
 }
 .menu-note {
-  margin-top: var(--sp-3);
+  margin: 48px 0 0;
   font-size: 0.875rem;
   color: var(--fg-light);
   font-style: italic;
+}
+
+.section.menu {
+  padding-bottom: 48px;
 }
 
 /* ===== APPOINTMENT PLANNER ===== */
@@ -2181,7 +2185,7 @@ details.faq-item summary:focus-visible {
           </div>
           <div class="form-field">
             <label for="f-message">What are you after? <span class="optional">(optional)</span></label>
-            <textarea id="f-message" name="Message" placeholder="Let Eden know which treatments you’re interested in, your preferred appointment times, or any questions." rows="4"></textarea>
+            <textarea id="f-message" name="Message" placeholder="Tell Eden which treatments&#10;you’d like, your availability&#10;or anything you’d like to ask." rows="4"></textarea>
           </div>
           <div class="form-submit">
             <button type="submit" class="btn-primary" id="form-submit-btn">Send Enquiry</button>
