@@ -1,44 +1,3 @@
-<style>
-@media (min-width: 1025px) {
-  .hero-offer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    align-self: stretch;
-    text-align: center;
-    padding: 32px;
-    gap: 0;
-    box-sizing: border-box;
-  }
-
-  .hero-offer-label {
-    margin: 0 0 18px;
-  }
-
-  .hero-offer-price {
-    font-size: 5rem;
-    line-height: 1;
-    margin: 0 0 10px;
-  }
-
-  .hero-offer-title {
-    font-size: 1.75rem;
-    line-height: 1.2;
-    margin: 0;
-  }
-
-  .hero-offer-divider {
-    width: 80%;
-    margin: 22px auto;
-  }
-
-  .hero-offer-link {
-    margin: 0;
-    line-height: 1.4;
-  }
-}
-</style>
 <!doctype html>
 <html lang="en">
 <head>
@@ -852,20 +811,13 @@ body:has(#sms-dialog[open]) {
     </div>
 
     <aside class="hero-offer">
-
-      <div class="hero-offer-label">First Visit Offer</div>
-
-      <div class="hero-offer-price">$15</div>
-
-      <h2 class="hero-offer-title">Brow wax &amp; tidy</h2>
-
-      <div class="hero-offer-divider"></div>
-
-      <p class="hero-offer-desc">Introductory pricing across<br>our treatment menu.</p>
-
-      <a href="#menu" class="hero-offer-link">Explore the full menu &rarr;</a>
-
-    </aside>
+  <div class="hero-offer-content">
+    <div class="hero-offer-label">First Visit Offer</div>
+    <div class="hero-offer-price">$15</div>
+    <h2 class="hero-offer-title">Brow wax &amp; tidy</h2>
+    <a href="#menu" class="hero-offer-link">Explore the full menu &rarr;</a>
+  </div>
+</aside>
 
   </div>
 </section>
@@ -2223,6 +2175,45 @@ onScroll();
 
   .hero-detail .mobile-break {
     display: none;
+  }
+}
+</style>
+<style>
+@media (min-width: 1025px) {
+  .hero .hero-offer {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .hero-offer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-offer-content .hero-offer-label {
+    margin: 0 0 16px;
+  }
+
+  .hero-offer-content .hero-offer-price {
+    margin: 0 0 8px;
+    font-size: 5rem;
+    line-height: 1;
+  }
+
+  .hero-offer-content .hero-offer-title {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .hero-offer-content .hero-offer-link {
+    margin: 24px 0 0;
   }
 }
 </style>
