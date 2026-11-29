@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Beauty by Rose | Brow &amp; Body Waxing in Hervey Bay &amp; Maryborough</title>
+</body></html><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Beauty by Rose | Brow &amp; Body Waxing in Hervey Bay &amp; Maryborough</title>
 <meta name="description" content="Independent beauty studio offering brow shaping, face and body waxing in Hervey Bay &amp; Maryborough, Queensland. First-visit pricing and evening appointments available.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#491E30">
@@ -2798,4 +2798,165 @@ updateSummary();
 onScroll();
 </script>
 
+<style>
+#sms-dialog {
+  width: calc(100% - 40px);
+  max-width: 420px;
+  max-height: 90dvh;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-y: auto;
+}
+
+#sms-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sms-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sms-dialog-heading h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.sms-dialog-close {
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.sms-dialog-desc {
+  font-size: 0.9375rem;
+  color: var(--fg-mid);
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+
+.sms-message-preview {
+  background: var(--bg-alt);
+  padding: 16px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#sms-dialog .btn-primary {
+  width: 100%;
+  height: 52px;
+  padding-inline: 12px;
+}
+</style>
+
+<dialog id="sms-dialog" aria-labelledby="sms-title">
+  <div class="sms-dialog-heading">
+    <h2 id="sms-title">Let's get in touch</h2>
+    <button type="button" class="sms-dialog-close" aria-label="Close">&times;</button>
+  </div>
+
+  <p class="sms-dialog-desc">Add your details so Eden can help arrange your appointment.</p>
+
+  <form id="sms-details-form" class="contact-form">
+
+    <div class="form-field">
+      <label for="sms-name">Full name</label>
+      <input id="sms-name" type="text"
+        placeholder="Your full name"
+        autocomplete="name" required>
+    </div>
+
+    <div class="form-field">
+      <label for="sms-email">Email address (optional)</label>
+      <input id="sms-email" type="email"
+        placeholder="Your email address"
+        autocomplete="email">
+    </div>
+
+    <div class="form-field">
+      <label>Message preview</label>
+      <div class="sms-message-preview" id="sms-preview"></div>
+    </div>
+
+    <button type="submit" class="btn-primary">
+      Continue to Messages
+    </button>
+
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.getElementById("sms-dialog");
+  const link = document.getElementById("sms-link");
+  const form = document.getElementById("sms-details-form");
+  const name = document.getElementById("sms-name");
+  const email = document.getElementById("sms-email");
+  const preview = document.getElementById("sms-preview");
+
+  function buildMessage() {
+    return "Hi Eden, I'd like to book an appointment at Beauty by Rose."
+      + "\n\nName: " + (name.value.trim() || "[Your name]")
+      + (email.value.trim() ? "\nEmail: " + email.value.trim() : "");
+  }
+
+  function updatePreview() {
+    preview.textContent = buildMessage();
+  }
+
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    updatePreview();
+    dialog.showModal();
+  });
+
+  dialog.querySelector(".sms-dialog-close")
+    .addEventListener("click", () => dialog.close());
+
+  name.addEventListener("input", () => {
+    name.setCustomValidity("");
+    updatePreview();
+  });
+
+  email.addEventListener("input", updatePreview);
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!name.value.trim()) {
+      name.setCustomValidity("Please enter your name.");
+      name.reportValidity();
+      return;
+    }
+
+    const message = buildMessage();
+
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      || (navigator.platform === "MacIntel"
+      && navigator.maxTouchPoints > 1);
+
+    const separator = apple ? "&" : "?";
+
+    dialog.close();
+
+    window.location.href = "sms:0493752816"
+      + separator + "body=" + encodeURIComponent(message);
+  });
+
+  updatePreview();
+})();
+</script>
 </body></html>
