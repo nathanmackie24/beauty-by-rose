@@ -1713,6 +1713,12 @@ contactForm.addEventListener("submit", async e => {
   formStatus.hidden = true;
 
   try {
+    const customerName = document.getElementById("f-name").value.trim();
+    const reference = crypto.randomUUID().split("-")[0].toUpperCase();
+
+    contactForm.querySelector('[name="_subject"]').value =
+      `New enquiry from Beauty by Rose website - ${customerName} - #${reference}`;
+
     const response = await fetch(contactForm.action, {
       method: "POST",
       body: new FormData(contactForm),
