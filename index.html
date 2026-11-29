@@ -769,7 +769,6 @@ body:has(#sms-dialog[open]) {
   <!-- HERO -->
   <section class="hero">
     <div class="inner">
-      <div class="hero-accent" aria-hidden="true"></div>
 
       <div class="hero-location">
         <span class="announce-diamond" aria-hidden="true"></span>
@@ -778,7 +777,7 @@ body:has(#sms-dialog[open]) {
 
       <h1 class="hero-display">Brows, face &amp; body waxing <em>with Eden</em></h1>
 
-      <p class="hero-sub">Introductory prices on your first<br> visit, with evening appointments<br> available by prior arrangement.</p>
+      <p class="hero-sub">Introductory prices on your first<br class="mobile-break"> visit, with<br class="desktop-break"> evening appointments<br class="mobile-break"> available by <span class="mobile-only-word">prior </span>arrangement.</p>
 
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">Get in Touch</a>
@@ -1982,5 +1981,57 @@ onScroll();
 })();
 
 </script>
+  <style>
+.hero-accent {
+  display: none;
+}
+
+.hero-sub .desktop-break {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .hero .inner {
+    text-align: center;
+  }
+
+  .hero-display {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    margin: 0 auto 28px;
+    line-height: 1.4;
+    text-wrap: normal;
+  }
+
+  .hero-sub .mobile-break,
+  .hero-sub .mobile-only-word {
+    display: none;
+  }
+
+  .hero-sub .desktop-break {
+    display: initial;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-detail {
+    justify-content: center;
+    align-items: flex-start;
+    line-height: 1.25;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .hero-detail-dot {
+    display: none;
+  }
+}
+</style>
 </body>
 </html>
