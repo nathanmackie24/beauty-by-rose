@@ -2928,14 +2928,107 @@ updateSummary();
 onScroll();
 </script>
 
-<dialog id="sms-dialog" aria-labelledby="sms-title" aria-describedby="sms-dialog-desc">
-  <div class="sms-dialog-panel">
+
+<style>
+#sms-dialog {
+  width: calc(100% - 40px);
+  max-width: 420px;
+  max-height: 90dvh;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-y: auto;
+}
+
+html:has(#sms-dialog[open]),
+body:has(#sms-dialog[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  #sms-dialog {
+    padding: 22px;
+    max-height: calc(100dvh - 24px);
+    overscroll-behavior: contain;
+  }
+
+  #sms-dialog .contact-form {
+    gap: 12px;
+  }
+
+  .sms-dialog-heading {
+    margin-bottom: 12px;
+  }
+
+  .sms-dialog-desc {
+    margin-bottom: 16px;
+  }
+
+  .sms-message-preview {
+    padding: 12px;
+  }
+}
+
+#sms-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sms-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sms-dialog-heading h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.sms-dialog-close {
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+.sms-dialog-desc {
+  font-size: 0.9375rem;
+  color: var(--fg-mid);
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+
+.sms-message-preview {
+  background: var(--bg-alt);
+  padding: 16px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#sms-dialog .btn-primary {
+  width: 100%;
+  height: 52px;
+  padding-inline: 12px;
+}
+</style>
+
+<dialog id="sms-dialog" aria-labelledby="sms-title">
   <div class="sms-dialog-heading">
     <h2 id="sms-title">Let's get in touch</h2>
-    <button type="button" class="sms-dialog-close" aria-label="Close" autofocus>&times;</button>
+    <button type="button" class="sms-dialog-close" aria-label="Close">&times;</button>
   </div>
 
-  <p class="sms-dialog-desc" id="sms-dialog-desc">Add your details so Eden can help arrange your appointment.</p>
+  <p class="sms-dialog-desc">Add your details so Eden can help arrange your appointment.</p>
 
   <form id="sms-details-form" class="contact-form">
 
@@ -2954,8 +3047,8 @@ onScroll();
     </div>
 
     <div class="form-field">
-      <span class="sms-preview-label" id="sms-preview-label">Message preview</span>
-      <div class="sms-message-preview" id="sms-preview" role="region" aria-labelledby="sms-preview-label"></div>
+      <label>Message preview</label>
+      <div class="sms-message-preview" id="sms-preview"></div>
     </div>
 
     <button type="submit" class="btn-primary">
@@ -2963,7 +3056,6 @@ onScroll();
     </button>
 
   </form>
-  </div>
 </dialog>
 
 <script>
@@ -2974,45 +3066,6 @@ onScroll();
   const name = document.getElementById("sms-name");
   const email = document.getElementById("sms-email");
   const preview = document.getElementById("sms-preview");
-  const panel = dialog.querySelector(".sms-dialog-panel");
-  const close = dialog.querySelector(".sms-dialog-close");
-  const viewport = window.visualViewport;
-
-  // CSS handles normal toolbar resizing. Only adapt to the on-screen keyboard
-  // when an input is focused and the visual viewport is substantially shorter.
-  function updateKeyboardSpace() {
-    const editing = document.activeElement === name || document.activeElement === email;
-    const keyboard = dialog.open && editing && viewport
-      && viewport.scale === 1 && window.innerHeight - viewport.height > 100;
-    dialog.classList.toggle("sms-keyboard", Boolean(keyboard));
-    if (keyboard) {
-      dialog.style.setProperty("--sms-keyboard-height", `${viewport.height}px`);
-      dialog.style.setProperty("--sms-keyboard-top", `${viewport.offsetTop}px`);
-    } else {
-      dialog.style.removeProperty("--sms-keyboard-height");
-      dialog.style.removeProperty("--sms-keyboard-top");
-    }
-  }
-
-  if (viewport) {
-    viewport.addEventListener("resize", updateKeyboardSpace);
-    viewport.addEventListener("scroll", updateKeyboardSpace);
-  }
-  dialog.addEventListener("focusin", updateKeyboardSpace);
-  dialog.addEventListener("focusout", () => requestAnimationFrame(updateKeyboardSpace));
-  dialog.addEventListener("close", () => {
-    updateKeyboardSpace();
-    link.focus({ preventScroll: true });
-  });
-
-  // Block background swipes without changing document overflow or scroll position.
-  function preventBackgroundScroll(event) {
-    if (!panel.contains(event.target) || panel.scrollHeight <= panel.clientHeight + 1) {
-      if (event.cancelable) event.preventDefault();
-    }
-  }
-  dialog.addEventListener("touchmove", preventBackgroundScroll, { passive: false });
-  dialog.addEventListener("wheel", preventBackgroundScroll, { passive: false });
 
   function buildMessage() {
     return "Hi Eden, I'd like to book an appointment at Beauty by Rose."
@@ -3027,13 +3080,11 @@ onScroll();
   link.addEventListener("click", event => {
     event.preventDefault();
     updatePreview();
-    if (!dialog.open) dialog.showModal();
-    close.focus({ preventScroll: true });
-    panel.scrollTop = 0;
-    updateKeyboardSpace();
+    dialog.showModal();
   });
 
-  close.addEventListener("click", () => dialog.close());
+  dialog.querySelector(".sms-dialog-close")
+    .addEventListener("click", () => dialog.close());
 
   name.addEventListener("input", () => {
     name.setCustomValidity("");
