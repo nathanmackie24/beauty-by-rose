@@ -676,6 +676,97 @@ body:has(#sms-dialog[open]) {
   padding-inline: 12px;
 }
 </style>
+<style>
+.service-page-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.service-page-link:hover,
+.service-page-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.booking-desktop-copy {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+
+  #contact .contact-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 32px;
+  }
+
+  #contact .contact-option {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  #contact .contact-option + .contact-option {
+    border-left: 1px solid var(--border);
+    border-radius: 0;
+    padding-left: 32px;
+  }
+
+  #contact .contact-option-label {
+    display: none;
+  }
+
+  #contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  #contact-form > .form-row,
+  #contact-form > .form-field:has(textarea),
+  #contact-form > .form-status,
+  #contact-form > .form-submit {
+    grid-column: 1 / -1;
+  }
+
+  #contact-form textarea {
+    min-height: 100px;
+  }
+
+  #contact .contact-option-desc,
+  #contact .text-eden-note {
+    text-wrap: wrap;
+    text-align: left;
+  }
+
+  #contact .text-eden-note {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 0;
+  }
+
+  #contact .text-eden-note strong {
+    display: block;
+    color: var(--fg);
+    font-weight: 500;
+    font-size: .9375rem;
+    margin-bottom: 6px;
+  }
+
+  #contact .booking-mobile-copy {
+    display: none;
+  }
+
+  #contact .booking-desktop-copy {
+    display: inline;
+  }
+
+}
+</style>
 </head>
 <style>
 .confirm-overlay {
@@ -794,8 +885,8 @@ body:has(#sms-dialog[open]) {
       <h1 class="hero-display">Brows, face &amp; body<br class="desktop-break"> waxing <em>with Eden</em></h1>
 
       <p class="hero-sub">
-  <span class="mobile-hero-text">Introductory prices on your first<br>visit, with evening appointments<br>available by prior arrangement.</span>
-  <span class="desktop-hero-text">Introductory pricing on your first visit.<br>Evening appointments by arrangement.</span>
+  <span class="mobile-hero-text">Introductory prices on your first<br>visit, with <a class="service-page-link" href="./evening-appointments/">evening appointments<br>available by prior arrangement.</a></span>
+  <span class="desktop-hero-text">Introductory pricing on your first visit.<br><a class="service-page-link" href="./evening-appointments/">Evening appointments by arrangement.</a></span>
 </p>
 
       <div class="hero-actions">
@@ -814,7 +905,7 @@ body:has(#sms-dialog[open]) {
   <div class="hero-offer-content">
     <div class="hero-offer-label">First Visit Offer</div>
     <div class="hero-offer-price">$15</div>
-    <h2 class="hero-offer-title">Brow wax &amp; tidy</h2>
+    <h2 class="hero-offer-title"><a class="service-page-link" href="./eyebrow-waxing-hervey-bay/">Brow wax &amp; tidy</a></h2>
     <a href="#menu" class="hero-offer-link">Explore prices &rarr;</a>
   </div>
 </aside>
@@ -833,7 +924,7 @@ body:has(#sms-dialog[open]) {
 
       <div class="cat-grid">
 
-        <a href="#menu" class="cat-card" tabindex="0">
+        <a href="./facial-waxing-hervey-bay/" class="cat-card" tabindex="0">
           <div class="cat-card-icon">
             <svg viewBox="0 0 24 24">
               <path d="M12 3c-1.5 2-4 4-4 7a4 4 0 0 0 8 0c0-3-2.5-5-4-7Z"/>
@@ -847,7 +938,7 @@ body:has(#sms-dialog[open]) {
           </div>
         </a>
 
-        <a href="#menu" class="cat-card" tabindex="0">
+        <a href="./body-waxing-hervey-bay/" class="cat-card" tabindex="0">
           <div class="cat-card-icon">
             <svg viewBox="0 0 24 24">
               <circle cx="12" cy="8" r="4"/>
@@ -1045,9 +1136,9 @@ body:has(#sms-dialog[open]) {
 
           <div class="contact-option-label">Option 2</div>
 
-          <h3 class="contact-option-title">Text Eden</h3>
+          <h3 class="contact-option-title"><span class="booking-mobile-copy">Text Eden</span><span class="booking-desktop-copy">Prefer to text?</span></h3>
 
-          <p class="contact-option-desc">Prefer to text? Send Eden a message and she'll arrange everything from there.</p>
+          <p class="contact-option-desc"><span class="booking-mobile-copy">Prefer to text? Send Eden a message and she'll arrange everything from there.</span><span class="booking-desktop-copy">Message Eden to book your visit.</span></p>
 
           <div class="text-eden-cta">
 
@@ -1065,7 +1156,7 @@ body:has(#sms-dialog[open]) {
               <a href="tel:0493752816">0493 752 816</a>
             </div>
 
-            <p class="text-eden-note">Eden usually replies within a few<br> hours during the day, with evening<br> appointments available until 9pm.</p>
+            <p class="text-eden-note"><span class="booking-mobile-copy">Eden usually replies within a few<br> hours during the day, with evening<br> appointments available until 9pm.</span><span class="booking-desktop-copy"><strong>Flexible appointments</strong>Evening appointments until 9pm by arrangement.</span></p>
 
           </div>
         </div>
