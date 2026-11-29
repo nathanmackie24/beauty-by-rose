@@ -2986,4 +2986,49 @@ body:has(#sms-dialog[open]) {
   updatePreview();
 })();
 </script>
+
+<style>
+#sms-dialog[open] {
+  position: fixed;
+  inset: auto;
+  top: var(--sms-center-y, 50%);
+  left: var(--sms-center-x, 50%);
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-height: var(--sms-max-height, 90dvh);
+}
+</style>
+
+<script>
+(() => {
+  const dialog = document.getElementById("sms-dialog");
+
+  function centerDialog() {
+    const viewport = window.visualViewport;
+    const height = viewport ? viewport.height : window.innerHeight;
+    const width = viewport ? viewport.width : window.innerWidth;
+    const top = viewport ? viewport.offsetTop : 0;
+    const left = viewport ? viewport.offsetLeft : 0;
+
+    dialog.style.setProperty("--sms-center-y", `${top + height / 2}px`);
+    dialog.style.setProperty("--sms-center-x", `${left + width / 2}px`);
+    dialog.style.setProperty("--sms-max-height", `${height - 32}px`);
+  }
+
+  window.addEventListener("resize", centerDialog);
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", centerDialog);
+    window.visualViewport.addEventListener("scroll", centerDialog);
+  }
+
+  new MutationObserver(centerDialog).observe(dialog, {
+    attributes: true,
+    attributeFilter: ["open"]
+  });
+
+  centerDialog();
+})();
+</script>
+
 </body></html>
