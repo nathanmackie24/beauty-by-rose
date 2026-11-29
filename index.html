@@ -2401,5 +2401,36 @@ onScroll();
 
 }
 </style>
+<style>
+@media (min-width: 1025px) {
+
+  #planner .planner-summary {
+    position: static;
+    top: auto;
+    align-self: center;
+  }
+
+}
+</style>
+
+<script>
+(() => {
+  const field = document.getElementById("f-message");
+  const desktop = window.matchMedia("(min-width: 1025px)");
+
+  const mobilePlaceholder = field.placeholder;
+  const desktopPlaceholder = mobilePlaceholder.replace(/\n/g, " ");
+
+  function updatePlaceholder() {
+    field.placeholder = desktop.matches
+      ? desktopPlaceholder
+      : mobilePlaceholder;
+  }
+
+  updatePlaceholder();
+  desktop.addEventListener("change", updatePlaceholder);
+})();
+</script>
+
 </body>
 </html>
