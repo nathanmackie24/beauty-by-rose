@@ -780,7 +780,10 @@ body:has(#sms-dialog[open]) {
 
       <h1 class="hero-display">Brows, face &amp; body<br class="desktop-break"> waxing <em>with Eden</em></h1>
 
-      <p class="hero-sub">Introductory prices on your first<br class="mobile-break"> visit, with<br class="desktop-break"> evening appointments<br class="mobile-break"> available by <span class="mobile-only-word">prior </span>arrangement.</p>
+      <p class="hero-sub">
+  <span class="mobile-hero-text">Introductory prices on your first<br>visit, with evening appointments<br>available by prior arrangement.</span>
+  <span class="desktop-hero-text">Introductory pricing on your first visit.<br>Evening appointments by arrangement.</span>
+</p>
 
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">Get in Touch</a>
@@ -789,7 +792,7 @@ body:has(#sms-dialog[open]) {
 
       <div class="hero-detail">
         <span class="hero-detail-dot" aria-hidden="true"></span>
-        <span>Independent beauty studio -<br>Hervey Bay &amp; Maryborough QLD</span>
+        <span>Independent beauty studio -<br class="mobile-break"> Hervey Bay &amp; Maryborough QLD</span>
       </div>
 
     </div>
@@ -2145,6 +2148,29 @@ onScroll();
 }
 
 </style>
+<style>
+.desktop-hero-text {
+  display: none;
+}
 
+@media (min-width: 1025px) {
+  .mobile-hero-text {
+    display: none;
+  }
+
+  .desktop-hero-text {
+    display: inline;
+  }
+
+  .hero-sub {
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .hero-detail .mobile-break {
+    display: none;
+  }
+}
+</style>
 </body>
 </html>
