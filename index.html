@@ -2989,13 +2989,15 @@ body:has(#sms-dialog[open]) {
 
 <style>
 #sms-dialog[open] {
-  position: fixed;
+  position: absolute;
   inset: auto;
   top: var(--sms-center-y, 50%);
   left: var(--sms-center-x, 50%);
   transform: translate(-50%, -50%);
   margin: 0;
   max-height: var(--sms-max-height, 90dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 </style>
 
@@ -3004,30 +3006,63 @@ body:has(#sms-dialog[open]) {
   const dialog = document.getElementById("sms-dialog");
 
   function centerDialog() {
-    const viewport = window.visualViewport;
-    const height = viewport ? viewport.height : window.innerHeight;
-    const width = viewport ? viewport.width : window.innerWidth;
-    const top = viewport ? viewport.offsetTop : 0;
-    const left = viewport ? viewport.offsetLeft : 0;
+    if (!dialog.open) return;
 
-    dialog.style.setProperty("--sms-center-y", `${top + height / 2}px`);
-    dialog.style.setProperty("--sms-center-x", `${left + width / 2}px`);
-    dialog.style.setProperty("--sms-max-height", `${height - 32}px`);
+    const viewport = window.visualViewport;
+
+    const height = viewport
+      ? viewport.height : window.innerHeight;
+
+    const width = viewport
+      ? viewport.width : window.innerWidth;
+
+    const top = viewport
+      ? viewport.pageTop : window.scrollY;
+
+    const left = viewport
+      ? viewport.pageLeft : window.scrollX;
+
+    dialog.style.setProperty(
+      "--sms-center-y", `${top + height / 2}px`
+    );
+
+    dialog.style.setProperty(
+      "--sms-center-x", `${left + width / 2}px`
+    );
+
+    dialog.style.setProperty(
+      "--sms-max-height", `${height - 32}px`
+    );
   }
 
-  window.addEventListener("resize", centerDialog);
+  function refreshPosition() {
+    requestAnimationFrame(centerDialog);
+  }
+
+  window.addEventListener("resize", refreshPosition);
+  window.addEventListener("scroll", refreshPosition);
 
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", centerDialog);
-    window.visualViewport.addEventListener("scroll", centerDialog);
+    window.visualViewport.addEventListener(
+      "resize", refreshPosition
+    );
+    window.visualViewport.addEventListener(
+      "scroll", refreshPosition
+    );
   }
 
-  new MutationObserver(centerDialog).observe(dialog, {
+  new MutationObserver(() => {
+    centerDialog();
+    refreshPosition();
+
+    if (dialog.open) {
+      setTimeout(centerDialog, 150);
+      setTimeout(centerDialog, 350);
+    }
+  }).observe(dialog, {
     attributes: true,
     attributeFilter: ["open"]
   });
-
-  centerDialog();
 })();
 </script>
 
