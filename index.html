@@ -815,7 +815,7 @@ body:has(#sms-dialog[open]) {
     <div class="hero-offer-label">First Visit Offer</div>
     <div class="hero-offer-price">$15</div>
     <h2 class="hero-offer-title">Brow wax &amp; tidy</h2>
-    <a href="#menu" class="hero-offer-link">Explore the full menu &rarr;</a>
+    <a href="#menu" class="hero-offer-link">Explore prices &rarr;</a>
   </div>
 </aside>
 
@@ -2184,41 +2184,76 @@ onScroll();
 </style>
 <style>
 @media (min-width: 1025px) {
+
   .hero .hero-offer {
-    display: grid;
-    place-items: center;
+    display: block;
+    position: relative;
     align-self: center;
     justify-self: center;
     width: 100%;
     max-width: 340px;
     aspect-ratio: 1 / 1;
     height: auto;
-    padding: 32px;
+    padding: 0;
     text-align: center;
     box-sizing: border-box;
-}
+    container-type: inline-size;
+  }
+
+  .hero-offer-content {
+    position: absolute;
+    inset: 0;
+    text-align: center;
+  }
+
+  .hero-offer-content > * {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    margin: 0;
+    white-space: nowrap;
+  }
 
   .hero-offer-content .hero-offer-label {
-    font-size: 0.9375rem;
-    margin: 0 0 20px;
-}
-
-.hero-offer-content .hero-offer-price {
-    font-size: 7rem;
+    top: 19.5%;
+    font-family: var(--sans);
+    font-size: 4.7cqw;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     line-height: 1;
-    margin: 0 0 10px;
-}
-
-.hero-offer-content .hero-offer-title {
-    font-size: 2.25rem;
-    line-height: 1.15;
     margin: 0;
-}
+  }
 
-.hero-offer-content .hero-offer-link {
-    font-size: 1rem;
-    margin: 24px 0 0;
-}
+  .hero-offer-content .hero-offer-price {
+    top: 44%;
+    font-family: Georgia, serif;
+    font-size: 30cqw;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .hero-offer-content .hero-offer-title {
+    top: 67%;
+    font-family: Georgia, serif;
+    font-size: 9.3cqw;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .hero-offer-content .hero-offer-link {
+    top: 84%;
+    font-family: var(--sans);
+    font-size: 5cqw;
+    font-weight: 500;
+    line-height: 1;
+    margin: 0;
+  }
+
 }
 </style>
 </body>
