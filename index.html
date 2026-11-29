@@ -664,7 +664,24 @@ body:has(#sms-dialog[open]) {
 }
 </style>
 </head>
+<style>
+.confirm-overlay {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
 
+.confirm-inner {
+  height: auto;
+  min-height: 100%;
+  justify-content: center;
+  justify-content: safe center;
+}
+</style>
 <body>
 
 <a href="#main" class="skip-link">Skip to content</a>
