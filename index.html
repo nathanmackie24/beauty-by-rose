@@ -2347,5 +2347,59 @@ onScroll();
 
 }
 </style>
+<style>
+@media (min-width: 1025px) {
+
+  #about .founder-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 56px;
+  }
+
+  #about .founder-text {
+    gap: 20px;
+  }
+
+  #about .founder-text .founder-lead {
+    font-family: var(--serif);
+    font-size: 1.625rem;
+    line-height: 1.4;
+    color: var(--fg);
+    text-wrap: pretty;
+    margin-bottom: 4px;
+  }
+
+  #about .founder-visual {
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  #about .founder-quote {
+    font-size: 1.875rem;
+    line-height: 1.4;
+    padding: 36px 32px;
+    border: 0;
+    border-radius: 0;
+    text-wrap: balance;
+  }
+
+  #about .founder-quote::before {
+    content: "“";
+    display: block;
+    font-size: 3.5rem;
+    line-height: 0.9;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  #about .founder-name-block {
+    padding: 24px 32px;
+    border-radius: 0;
+  }
+
+}
+</style>
 </body>
 </html>
