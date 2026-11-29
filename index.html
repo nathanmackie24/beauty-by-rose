@@ -2810,7 +2810,34 @@ onScroll();
   color: var(--fg);
   overflow-y: auto;
 }
+html:has(#sms-dialog[open]),
+body:has(#sms-dialog[open]) {
+  overflow: hidden;
+}
 
+@media (max-width: 600px) {
+  #sms-dialog {
+    padding: 22px;
+    max-height: calc(100dvh - 24px);
+    overscroll-behavior: contain;
+  }
+
+  #sms-dialog .contact-form {
+    gap: 12px;
+  }
+
+  .sms-dialog-heading {
+    margin-bottom: 12px;
+  }
+
+  .sms-dialog-desc {
+    margin-bottom: 16px;
+  }
+
+  .sms-message-preview {
+    padding: 12px;
+  }
+}
 #sms-dialog::backdrop {
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(3px);
