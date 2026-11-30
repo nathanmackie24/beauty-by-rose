@@ -391,8 +391,8 @@ body { font-size: 1rem; }
 
   .appointment .fv-step-desc .bbr-desktop-copy {
     text-wrap: balance;
-    line-height: 1.65;
-  }
+    line-height: 1.45;
+}
 
   .appointment .prep-note {
     max-width: none;
