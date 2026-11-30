@@ -358,7 +358,7 @@ body { font-size: 1rem; }
   .appointment .fv-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto auto auto;
-    gap: 8px 24px;
+    gap: 12px 36px;
     align-items: start;
   }
 
@@ -366,7 +366,7 @@ body { font-size: 1rem; }
     display: grid;
     grid-template-rows: subgrid;
     grid-row: span 3;
-    row-gap: 8px;
+    row-gap: 12px;
     min-width: 0;
     container-type: inline-size;
   }
@@ -378,10 +378,20 @@ body { font-size: 1rem; }
 
   .bbr-justify-line {
     display: block;
-    text-align: justify;
-    text-align-last: justify;
-    text-wrap: wrap;
+    text-align: left;
+    text-align-last: auto;
+    word-spacing: normal;
+    letter-spacing: normal;
     hyphens: none;
+  }
+
+  .appointment .fv-step-desc .bbr-justify-line {
+    display: inline;
+  }
+
+  .appointment .fv-step-desc .bbr-desktop-copy {
+    text-wrap: balance;
+    line-height: 1.65;
   }
 
   .appointment .prep-note {
