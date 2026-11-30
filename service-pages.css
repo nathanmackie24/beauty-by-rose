@@ -339,3 +339,64 @@ body { font-size: 1rem; }
  .footer-top { gap:16px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+/* ===== DESKTOP SERVICE PAGE TEXT ALIGNMENT ===== */
+
+.bbr-desktop-copy {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+
+  .bbr-mobile-copy {
+    display: none;
+  }
+
+  .bbr-desktop-copy {
+    display: block;
+  }
+
+  .appointment .fv-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 8px 24px;
+    align-items: start;
+  }
+
+  .appointment .fv-step {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 8px;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  .appointment .fv-step-desc {
+    font-size: clamp(.75rem, 4.8cqw, 1.0625rem);
+    line-height: 1.55;
+  }
+
+  .bbr-justify-line {
+    display: block;
+    text-align: justify;
+    text-align-last: justify;
+    text-wrap: wrap;
+    hyphens: none;
+  }
+
+  .appointment .prep-note {
+    max-width: none;
+  }
+
+  .bbr-note-lines,
+  .bbr-wide-copy .bbr-desktop-copy {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .service-lead.bbr-wide-copy,
+  .section-desc.bbr-wide-copy {
+    max-width: none;
+  }
+
+}
