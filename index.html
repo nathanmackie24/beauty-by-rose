@@ -797,11 +797,20 @@ body:has(#sms-dialog[open]) {
   #about .bbr-about-bio p,
   #about .bbr-about-quote p {
     margin: 0;
-    text-align: justify;
-    text-align-last: justify;
+    text-align: left;
+    text-align-last: auto;
     text-wrap: balance;
     hyphens: none;
+    word-spacing: normal;
     letter-spacing: normal;
+  }
+
+  .coming .section-desc {
+    line-height: 1.4;
+    word-spacing: normal;
+    letter-spacing: normal;
+    text-align: left;
+    text-wrap: balance;
   }
 
   #about .bbr-about-bio p {
